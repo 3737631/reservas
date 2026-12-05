@@ -15,23 +15,9 @@ import {
   mensajeError,
   salonEnServicio,
 } from "./supabase";
+import { etiquetaCierre, horarioDelDia } from "./horarios";
 
-function getTimesForDate(d: string) {
-  if (!d) return [];
-  const day = new Date(d + "T12:00:00").getDay();
-  if (day === 2) return [];
-  if (day === 0) return [{ group: "Mediodía", slots: ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"] }];
-  if (day >= 3 && day <= 6)
-    return [
-      { group: "Mañana", slots: ["12:00", "12:30", "13:00", "13:30", "14:00"] },
-      { group: "Noche", slots: ["20:00", "20:30", "21:00", "21:30", "22:00"] },
-    ];
-  return [];
-}
-
-function dayName(d: string) {
-  return ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][new Date(d + "T12:00:00").getDay()];
-}
+const getTimesForDate = horarioDelDia;
 
 function formatDateLabel(d: string) {
   const date = new Date(d + "T12:00:00");
@@ -202,7 +188,7 @@ function Panel() {
           </div>
         )}
         {loading &&<p style={{textAlign:"center", color:"var(--muted)", fontSize:"0.85rem", fontFamily:"Roboto Condensed"}}>Cargando…</p>}
-        {(() => { const timesForDate = getTimesForDate(date); if (timesForDate.length === 0 && !loading) return <p style={{textAlign:"center", color:"var(--muted)", padding:"2rem 1rem", fontFamily:"Roboto Condensed"}}>{dayName(date) === "Martes" ? "Martes cerrado" : "Cerrado — No hay servicio este día"}</p>; return timesForDate.map(g => (
+        {(() => { const timesForDate = getTimesForDate(date); if (timesForDate.length === 0 && !loading) return <p style={{textAlign:"center", color:"var(--muted)", padding:"2rem 1rem", fontFamily:"Roboto Condensed"}}>{etiquetaCierre(date)}</p>; return timesForDate.map(g => (
           <div key={g.group}>
             <p style={{fontSize:"0.68rem", letterSpacing:"0.14em", textTransform:"uppercase", color:"var(--muted)", margin:"10px 2px 6px", fontFamily:"Roboto Condensed"}}>{g.group}</p>
             {g.slots.map(t => {
