@@ -10,7 +10,13 @@ const COMIDA_Y_CENA: Tramo[] = [
   { group: "Noche", slots: ["20:00", "20:30", "21:00", "21:30", "22:00"] },
 ];
 
-const MEDIODIA: Tramo[] = [{ group: "Mediodía", slots: ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"] }];
+/** Comida normal y cena desde las 20:30 (sin la de las 20:00): lunes 7 y martes 8 de diciembre de 2026. */
+const COMIDA_Y_CENA_DESDE_2030: Tramo[] = [
+  COMIDA_Y_CENA[0],
+  { group: "Noche", slots: ["20:30", "21:00", "21:30", "22:00"] },
+];
+
+const MEDIODIA: Tramo[] =[{ group: "Mediodía", slots: ["13:00", "13:30", "14:00", "14:30", "15:00", "15:30"] }];
 
 export type Cambio = {
   /** Tramos de ese dia; null = cerrado. */
@@ -26,8 +32,8 @@ export type Cambio = {
  */
 export const CAMBIOS_DE_HORARIO: Record<string, Cambio> = {
   // Semana del festivo de la Inmaculada (2026): abierto lunes y martes, cerrado miercoles y jueves.
-  "2026-12-07": { tramos: COMIDA_Y_CENA },
-  "2026-12-08": { tramos: COMIDA_Y_CENA },
+  "2026-12-07": { tramos: COMIDA_Y_CENA_DESDE_2030 },
+  "2026-12-08": { tramos: COMIDA_Y_CENA_DESDE_2030 },
   "2026-12-09": { tramos: null, aviso: "Cerrado por festivo. Volvemos a abrir el viernes 11 de diciembre." },
   "2026-12-10": { tramos: null, aviso: "Cerrado por festivo. Volvemos a abrir el viernes 11 de diciembre." },
 };
